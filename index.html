@@ -202,6 +202,84 @@
         </div>
       </div>
 
+      <!-- Zero-to-Hero Learning Path -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Zero-to-Hero Learning Path</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Read these ideas in order. Each one adds one piece of the complete picture.</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 self-start">Start here if DRAM is new</span>
+        </div>
+
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold">1</span>
+            <h3 class="text-sm font-bold text-white">Why memory exists</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Your SoC needs a large, temporary workspace. Registers are tiny and fast; LPDDR is larger and slower; storage remains when power is off.</p>
+            <a href="#tab-howitworks" data-jump="howitworks" class="text-[11px] text-sky-400 hover:text-sky-300">See the data path &rarr;</a>
+          </li>
+          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold">2</span>
+            <h3 class="text-sm font-bold text-white">How one bit is stored</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">A DRAM bit is charge in a capacitor connected through a transistor: <strong class="text-white">1T1C</strong>. The charge leaks, so the memory refreshes itself.</p>
+            <a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300">Micron fundamentals &rarr;</a>
+          </li>
+          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold">3</span>
+            <h3 class="text-sm font-bold text-white">How a location is found</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">A bank is divided into rows and columns. The controller activates a row, selects a column, transfers data, and eventually precharges.</p>
+            <a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300">Samsung DRAM basics &rarr;</a>
+          </li>
+          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">4</span>
+            <h3 class="text-sm font-bold text-white">How speed is increased</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Double Data Rate transfers twice per clock cycle. Prefetch gathers many words, then sends them through the external pins in one burst.</p>
+            <a href="#tab-compare" data-jump="compare" class="text-[11px] text-sky-400 hover:text-sky-300">Compare the generations &rarr;</a>
+          </li>
+          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
+            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">5</span>
+            <h3 class="text-sm font-bold text-white">How power is saved</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">LPDDR uses lower I/O voltage, light signaling, clock control, lower-frequency modes, and selective refresh to reduce battery draw.</p>
+            <a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300">Manufacturer overview &rarr;</a>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Beginner terminology -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="library" class="w-5 h-5 text-indigo-400"></i>
+          <h2 class="text-lg font-bold text-white">Essential DRAM Vocabulary</h2>
+        </div>
+        <dl class="grid md:grid-cols-2 xl:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <dt class="text-xs font-bold text-sky-300">Bank</dt>
+            <dd class="mt-1 text-xs text-slate-300 leading-relaxed">An independent memory array that can often work while another bank is precharging or refreshing.</dd>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <dt class="text-xs font-bold text-sky-300">Row and column</dt>
+            <dd class="mt-1 text-xs text-slate-300 leading-relaxed">A row locates a set of cells; a column locates the particular word or words selected inside that row.</dd>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <dt class="text-xs font-bold text-sky-300">MT/s</dt>
+            <dd class="mt-1 text-xs text-slate-300 leading-relaxed">Mega-transfers per second: the number of data transfers each pin makes per second. It is not the same as MHz in a double-data-rate bus.</dd>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <dt class="text-xs font-bold text-sky-300">Bandwidth vs. latency</dt>
+            <dd class="mt-1 text-xs text-slate-300 leading-relaxed">Bandwidth is how much data can move in a time interval; latency is how long one operation waits before data arrives.</dd>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <dt class="text-xs font-bold text-sky-300">Prefetch</dt>
+            <dd class="mt-1 text-xs text-slate-300 leading-relaxed">A small on-die pipeline that gathers several data words before streaming them across the external pins.</dd>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <dt class="text-xs font-bold text-sky-300">Channel</dt>
+            <dd class="mt-1 text-xs text-slate-300 leading-relaxed">An independent set of data and command connections. LPDDR4 uses two 16-bit channels per die.</dd>
+          </div>
+        </dl>
+      </div>
+
       <!-- What is LPDDR4 & Why It Matters -->
       <div class="grid lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 glass-card rounded-2xl p-5 sm:p-6 space-y-4">
@@ -937,7 +1015,7 @@
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">All technical specifications, standards, DDR4 comparisons, and working principles come from these authoritative sources.</p>
           </div>
-          <span class="text-xs font-mono-tech text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">13 Verified Sources</span>
+          <span class="text-xs font-mono-tech text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">15 Verified Sources</span>
         </div>
 
         <div id="sourcesGrid" class="grid sm:grid-cols-2 gap-3.5"></div>
@@ -964,7 +1042,7 @@
   <footer class="border-t border-slate-800/80 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
       <div>LPDDR4 &amp; LPDDR4X Interactive Knowledge Hub &bull; Grounded in JEDEC JESD209-4 / JESD209-4-1</div>
-      <button type="button" data-jump="sources" class="text-sky-400 hover:text-sky-300 font-medium transition">View All 13 Source Links &rarr;</button>
+      <button type="button" data-jump="sources" class="text-sky-400 hover:text-sky-300 font-medium transition">View All 15 Source Links &rarr;</button>
     </div>
   </footer>
 
@@ -1206,6 +1284,20 @@ git push -u origin main</pre>
       ];
 
       const SOURCES = [
+        {
+          title: 'DRAM and NAND Fundamentals',
+          org: 'Micron Technology',
+          type: 'Fundamentals',
+          desc: 'Manufacturer training resources for memory cells, arrays, refresh, access operations, and the role of DRAM in a memory hierarchy.',
+          url: 'https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals'
+        },
+        {
+          title: 'DRAM Dictionary',
+          org: 'Samsung Semiconductor',
+          type: 'Fundamentals',
+          desc: 'Reference definitions for DRAM, banks, rows, columns, refresh, and common memory terms used throughout this guide.',
+          url: 'https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/'
+        },
         {
           title: 'JEDEC JESD209-4 Release Overview (Design-Reuse)',
           org: 'JEDEC / Design-Reuse',
