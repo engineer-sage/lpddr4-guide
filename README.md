@@ -8,7 +8,8 @@ Open `index.html` in a modern browser. The page is a single HTML file and needs 
 
 ## What you'll find
 
-- A zero-to-hero learning path and plain-language memory vocabulary
+- Six expandable zero-to-hero learning modules with sources and links to hands-on lessons
+- Plain-language DRAM vocabulary
 - Interactive DRAM cell, read-cycle, architecture, and data-bus inversion labs
 - LPDDR4, LPDDR4X, DDR4, and LPDDR generation comparisons
 - A peak/effective bandwidth calculator

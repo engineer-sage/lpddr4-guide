@@ -197,46 +197,130 @@
         </div>
       </div>
 
-      <!-- Zero-to-Hero Learning Path -->
+      <!-- Zero-to-Hero Learning Modules -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Zero-to-Hero Learning Path</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Read these ideas in order. Each one adds one piece of the complete picture.</p>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Zero-to-Hero Learning Modules</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Start with the foundations, then open each module for a plain-language lesson, its source, and a link to explore further.</p>
           </div>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 self-start">Start here if DRAM is new</span>
         </div>
 
-        <ol class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
-            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold">1</span>
-            <h3 class="text-sm font-bold text-white">Why memory exists</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Your SoC needs a large, temporary workspace. Registers are tiny and fast; LPDDR is larger and slower; storage remains when power is off.</p>
-            <a href="#tab-howitworks" data-jump="howitworks" class="text-[11px] text-sky-400 hover:text-sky-300">See the data path &rarr;</a>
+        <ol class="grid lg:grid-cols-2 gap-3.5">
+          <li>
+            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
+              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
+                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold shrink-0">1</span>
+                <span class="flex-1">
+                  <span class="block text-sm font-bold text-white">What is computer memory?</span>
+                  <span class="block text-xs text-slate-400 mt-1">The difference between working memory and storage.</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
+              </summary>
+              <div class="px-4 pb-4 pl-14 space-y-3">
+                <p class="text-xs text-slate-300 leading-relaxed">A processor needs a place to keep the instructions and data it is using right now. LPDDR is <strong class="text-white">working memory</strong>: it is much roomier than the processor's tiny registers, but its contents need power and disappear when power is removed. A phone's flash storage keeps photos and apps without power; LPDDR holds the data those apps are actively using.</p>
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> storage keeps things; DRAM gives the processor a live workspace.</p>
+                <a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron memory fundamentals &rarr;</a>
+              </div>
+            </details>
           </li>
-          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
-            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold">2</span>
-            <h3 class="text-sm font-bold text-white">How one bit is stored</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">A DRAM bit is charge in a capacitor connected through a transistor: <strong class="text-white">1T1C</strong>. The charge leaks, so the memory refreshes itself.</p>
-            <a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300">Micron fundamentals &rarr;</a>
+          <li>
+            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
+              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
+                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold shrink-0">2</span>
+                <span class="flex-1">
+                  <span class="block text-sm font-bold text-white">How does DRAM store a bit?</span>
+                  <span class="block text-xs text-slate-400 mt-1">A tiny cell, a small charge, and why refresh is needed.</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
+              </summary>
+              <div class="px-4 pb-4 pl-14 space-y-3">
+                <p class="text-xs text-slate-300 leading-relaxed">A common DRAM cell uses one transistor as a gate and one capacitor to hold an electrical charge—often shortened to <strong class="text-white">1T1C</strong>. The charge represents a bit, but it slowly leaks. When a row is read, the sense circuitry detects the tiny signal and restores the cell, so the controller also refreshes rows periodically to preserve their data.</p>
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> DRAM is fast and dense, but it must keep refreshing its stored charge.</p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron DRAM fundamentals &rarr;</a>
+                  <a href="#tab-howitworks" data-jump="howitworks" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Try the cell simulator &rarr;</a>
+                </div>
+              </div>
+            </details>
           </li>
-          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
-            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold">3</span>
-            <h3 class="text-sm font-bold text-white">How a location is found</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">A bank is divided into rows and columns. The controller activates a row, selects a column, transfers data, and eventually precharges.</p>
-            <a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300">Samsung DRAM basics &rarr;</a>
+          <li>
+            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
+              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
+                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold shrink-0">3</span>
+                <span class="flex-1">
+                  <span class="block text-sm font-bold text-white">How does the chip find your data?</span>
+                  <span class="block text-xs text-slate-400 mt-1">Rows, columns, banks, and the basic read sequence.</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
+              </summary>
+              <div class="px-4 pb-4 pl-14 space-y-3">
+                <p class="text-xs text-slate-300 leading-relaxed">Memory is arranged like many grids. A <strong class="text-white">bank</strong> contains rows of cells; opening a row connects its cells to sense amplifiers, which act like temporary workbenches. A column command then picks the needed data from that open row. Before the same bank can open a different row, it must <strong class="text-white">precharge</strong>—resetting the array for another access.</p>
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> open a row, choose a column, transfer data, then close/reset when needed.</p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Samsung DRAM dictionary &rarr;</a>
+                  <a href="#tab-howitworks" data-jump="howitworks" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Walk through a read &rarr;</a>
+                </div>
+              </div>
+            </details>
           </li>
-          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
-            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">4</span>
-            <h3 class="text-sm font-bold text-white">How speed is increased</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Double Data Rate transfers twice per clock cycle. Prefetch gathers many words, then sends them through the external pins in one burst.</p>
-            <a href="#tab-compare" data-jump="compare" class="text-[11px] text-sky-400 hover:text-sky-300">Compare the generations &rarr;</a>
+          <li>
+            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
+              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
+                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold shrink-0">4</span>
+                <span class="flex-1">
+                  <span class="block text-sm font-bold text-white">What do speed and bandwidth mean?</span>
+                  <span class="block text-xs text-slate-400 mt-1">Transfers per second, bus width, and burst delivery.</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
+              </summary>
+              <div class="px-4 pb-4 pl-14 space-y-3">
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">MT/s</strong> counts data transfers per second on each pin; it is not the same unit as the clock's MHz. DDR transfers on both clock edges. LPDDR4 also uses <strong class="text-white">16n prefetch</strong>: it gathers multiple words inside the chip and streams them as a burst over the pins. Peak bandwidth depends on both transfer rate and bus width: <span class="font-mono-tech text-sky-300">MT/s × bits ÷ 8</span> gives MB/s. Real workloads usually achieve less than this peak.</p>
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> a fast pin rate is only part of the story; a wider bus can move more data at once.</p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://www.design-reuse.com/news/202525716-jedec-releases-lpddr4-standard-for-low-power-memory-devices/" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: LPDDR4 standard overview &rarr;</a>
+                  <a href="#tab-compare" data-jump="compare" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Compare and calculate bandwidth &rarr;</a>
+                </div>
+              </div>
+            </details>
           </li>
-          <li class="p-4 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2">
-            <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">5</span>
-            <h3 class="text-sm font-bold text-white">How power is saved</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">LPDDR uses lower I/O voltage, light signaling, clock control, lower-frequency modes, and selective refresh to reduce battery draw.</p>
-            <a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300">Manufacturer overview &rarr;</a>
+          <li>
+            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
+              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
+                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold shrink-0">5</span>
+                <span class="flex-1">
+                  <span class="block text-sm font-bold text-white">What makes LPDDR “low power”?</span>
+                  <span class="block text-xs text-slate-400 mt-1">Lower I/O energy and ways to rest between bursts.</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
+              </summary>
+              <div class="px-4 pb-4 pl-14 space-y-3">
+                <p class="text-xs text-slate-300 leading-relaxed">Moving data on a chip's pins costs energy. LPDDR4 is designed to reduce that cost and to use power-saving states when the memory is idle. <strong class="text-white">LPDDR4X</strong> lowers the I/O supply voltage compared with LPDDR4, reducing I/O power; it does not mean every part of the memory or the whole device uses half the power. The exact voltage and supported sleep/refresh features depend on the component.</p>
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> lower-power I/O plus idle modes can improve efficiency, with trade-offs defined by the chip's datasheet.</p>
+                <a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron LPDDR4/4X overview &rarr;</a>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
+              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
+                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold shrink-0">6</span>
+                <span class="flex-1">
+                  <span class="block text-sm font-bold text-white">How does this fit into a real device?</span>
+                  <span class="block text-xs text-slate-400 mt-1">Choosing memory means balancing power, space, speed, and upgrades.</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
+              </summary>
+              <div class="px-4 pb-4 pl-14 space-y-3">
+                <p class="text-xs text-slate-300 leading-relaxed">Phones and compact systems often use LPDDR because it is built for low-power, short-trace designs and is commonly soldered close to the processor. Desktop DDR memory is commonly installed in removable modules, which can make upgrades easier. Neither label alone tells you how fast a whole system will feel: capacity, bus width, data rate, controller support, and workload all matter. LPDDR4 and LPDDR4X must not be mixed casually—the memory controller, board wiring, voltage, and memory part must be designed to work together.</p>
+                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> select a memory system as a matched design, not by transfer rate alone.</p>
+                <div class="flex flex-wrap gap-3">
+                  <a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron product overview &rarr;</a>
+                  <a href="#tab-compare" data-jump="compare" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Explore the comparison &rarr;</a>
+                </div>
+              </div>
+            </details>
           </li>
         </ol>
       </div>
@@ -1880,7 +1964,7 @@
       }
 
       // ---------- Initial Render ----------
-      switchTab('howitworks');
+      switchTab('overview');
       renderReadStep();
       renderCellLab();
       renderScenario();
