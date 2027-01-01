@@ -28,9 +28,25 @@
       </header>
 
       <section class="lesson-section">
+        <h2>What you will learn</h2>
+        <p class="section-intro">The goal is to read common memory speed labels and estimate a bus's maximum data rate.</p>
+        <ul class="lesson-goals">
+          <li>Distinguish transfers per second from clock cycles.</li>
+          <li>Explain the purpose of prefetch and a burst.</li>
+          <li>Calculate a theoretical bandwidth from rate and width.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-section">
         <h2>MT/s is not the same as MHz</h2>
         <p><strong>MT/s</strong> means mega-transfers per second. It counts data transfers on each pin. <strong>MHz</strong> counts clock cycles per second. Double-data-rate interfaces transfer data on both clock edges, so a transfer rate and a clock frequency are related but are not interchangeable labels.</p>
         <p>LPDDR4 also uses <strong>16n prefetch</strong>: the internal array provides multiple data bits to the I/O path, which then sends a burst over the external pins. The prefetch width is an architectural ratio, not a promise that every application request returns exactly one full burst.</p>
+        <p>A <strong>burst</strong> is a sequence of data transfers associated with one memory command. Moving a sequence efficiently helps the interface use its data pins, but the memory still has to receive commands, meet timing rules, and sometimes pause for refresh.</p>
+        <dl class="key-terms">
+          <div class="key-term"><dt>MT/s</dt><dd>Millions of data transfers per second on each data pin.</dd></div>
+          <div class="key-term"><dt>MHz</dt><dd>Millions of clock cycles per second.</dd></div>
+          <div class="key-term"><dt>Prefetch</dt><dd>Data gathered internally before it is sent in an external burst.</dd></div>
+        </dl>
       </section>
 
       <section class="lesson-section">
@@ -43,10 +59,30 @@
           <div class="data-item"><b>17.064 GB/s</b><span>4266 × 32 ÷ 8 = 17,064 MB/s (decimal units).</span></div>
         </div>
         <p>Double the aggregate width to 64 bits at the same transfer rate and the theoretical peak doubles to 34.128 GB/s. Actual systems often deliver less because of refresh, command timing, access patterns, controller limits, and traffic shared with other devices.</p>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Theoretical bandwidth examples at 4266 mega-transfers per second.</caption>
+            <thead><tr><th scope="col">Aggregate bus width</th><th scope="col">Calculation</th><th scope="col">Theoretical peak</th></tr></thead>
+            <tbody>
+              <tr><td>16 bits</td><td>4266 × 16 ÷ 8</td><td>8.532 GB/s</td></tr>
+              <tr><td>32 bits</td><td>4266 × 32 ÷ 8</td><td>17.064 GB/s</td></tr>
+              <tr><td>64 bits</td><td>4266 × 64 ÷ 8</td><td>34.128 GB/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These are decimal units: 1 GB/s means 1,000 MB/s. The table assumes all listed data pins operate at 4266 MT/s. A real product may use a lower speed or a different width.</p>
         <details class="check">
           <summary>Quick check: what happens to peak bandwidth if bus width doubles and data rate stays fixed?</summary>
           <p class="answer">The mathematical peak doubles. It does not guarantee that real workloads will be twice as fast.</p>
         </details>
+        <div class="recap">
+          <h3>Lesson recap</h3>
+          <ul>
+            <li>MT/s counts data transfers; MHz counts clock cycles.</li>
+            <li>More data pins moving at the same rate means more theoretical bandwidth.</li>
+            <li>Theoretical peak is not the same as measured application throughput.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="lesson-section">
