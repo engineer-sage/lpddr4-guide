@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn MT/s, double data rate, prefetch, bus width, and theoretical LPDDR bandwidth.">
+  <title>04. Speed and Bandwidth | LPDDR4 Zero-to-Hero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html#zero-to-hero">LPDDR4 Zero-to-Hero</a>
+    <a class="header-link" href="../index.html#zero-to-hero">All lessons</a>
+  </div></header>
+  <main>
+    <p class="breadcrumb"><a href="../index.html#zero-to-hero">Learning path</a> / Lesson 04</p>
+    <article>
+      <header class="lesson-hero">
+        <div>
+          <span class="lesson-number">Lesson 04 · Measuring data movement</span>
+          <h1>What do speed and bandwidth mean?</h1>
+          <p class="lead">A memory's transfer rate says how often each data pin transfers a bit. Bus width says how many bits travel together. Together they set a theoretical peak bandwidth.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/04-bandwidth.svg" alt="Worked example: 4266 million transfers per second times 32 bits divided by eight bits per byte equals about 17.1 gigabytes per second.">
+          <figcaption>Original worked example using decimal bandwidth units (GB/s). It shows a peak, not measured application performance.</figcaption>
+        </figure>
+      </header>
+
+      <section class="lesson-section">
+        <h2>MT/s is not the same as MHz</h2>
+        <p><strong>MT/s</strong> means mega-transfers per second. It counts data transfers on each pin. <strong>MHz</strong> counts clock cycles per second. Double-data-rate interfaces transfer data on both clock edges, so a transfer rate and a clock frequency are related but are not interchangeable labels.</p>
+        <p>LPDDR4 also uses <strong>16n prefetch</strong>: the internal array provides multiple data bits to the I/O path, which then sends a burst over the external pins. The prefetch width is an architectural ratio, not a promise that every application request returns exactly one full burst.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Calculate a theoretical peak</h2>
+        <p>For a bus that transfers one bit on each data pin per transfer:</p>
+        <div class="key-data"><strong>Peak bandwidth (MB/s) = transfer rate (MT/s) × bus width (bits) ÷ 8</strong></div>
+        <div class="data-grid">
+          <div class="data-item"><b>4266 MT/s</b><span>Illustrative top LPDDR4 data rate in the cited standard overview.</span></div>
+          <div class="data-item"><b>32 bits</b><span>Two 16-bit LPDDR4 channels in this example.</span></div>
+          <div class="data-item"><b>17.064 GB/s</b><span>4266 × 32 ÷ 8 = 17,064 MB/s (decimal units).</span></div>
+        </div>
+        <p>Double the aggregate width to 64 bits at the same transfer rate and the theoretical peak doubles to 34.128 GB/s. Actual systems often deliver less because of refresh, command timing, access patterns, controller limits, and traffic shared with other devices.</p>
+        <details class="check">
+          <summary>Quick check: what happens to peak bandwidth if bus width doubles and data rate stays fixed?</summary>
+          <p class="answer">The mathematical peak doubles. It does not guarantee that real workloads will be twice as fast.</p>
+        </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.design-reuse.com/news/202525716-jedec-releases-lpddr4-standard-for-low-power-memory-devices/" target="_blank" rel="noopener noreferrer">Design-Reuse: JEDEC LPDDR4 standard release overview</a><span>Overview of LPDDR4 architecture and supported data-rate range.</span></li>
+          <li><a href="https://www.mouser.com/datasheet/2/671/Micron_05092023_z42m_embedded_lpddr4x_lpddr4-3175595.pdf" target="_blank" rel="noopener noreferrer">Micron LPDDR4/LPDDR4X SDRAM datasheet (PDF)</a><span>Device-specific organization, burst, and electrical specifications; values differ across parts.</span></li>
+        </ul>
+      </section>
+    </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="03-rows-banks.html">← Previous: Rows and banks</a>
+      <a href="05-low-power.html">Next: Low-power design →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">LPDDR4 Explorer · Peak bandwidth is a calculation, not a benchmark result.</footer>
+</body>
+</html>

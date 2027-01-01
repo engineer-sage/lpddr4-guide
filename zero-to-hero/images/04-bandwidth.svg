@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+  <title id="title">How data rate and bus width determine peak bandwidth</title>
+  <desc id="desc">The example multiplies 4266 million transfers per second by a 32-bit bus, then divides by eight bits per byte to get about 17.1 gigabytes per second theoretical peak.</desc>
+  <rect width="560" height="300" rx="20" fill="#0f172a"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="24" y="68" width="150" height="90" rx="13" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <text x="99" y="101" fill="#bae6fd" font-size="14" font-weight="700">DATA RATE</text>
+    <text x="99" y="133" fill="#fff" font-size="22" font-weight="800">4266 MT/s</text>
+    <text x="99" y="148" fill="#cbd5e1" font-size="10">transfers / pin / second</text>
+    <text x="195" y="123" fill="#f8fafc" font-size="26" font-weight="700">×</text>
+    <rect x="216" y="68" width="130" height="90" rx="13" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+    <text x="281" y="101" fill="#c7d2fe" font-size="14" font-weight="700">BUS WIDTH</text>
+    <text x="281" y="133" fill="#fff" font-size="22" font-weight="800">32 bits</text>
+    <text x="368" y="123" fill="#f8fafc" font-size="25" font-weight="700">÷ 8</text>
+    <rect x="402" y="68" width="134" height="90" rx="13" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="469" y="101" fill="#99f6e4" font-size="14" font-weight="700">PEAK RATE</text>
+    <text x="469" y="133" fill="#fff" font-size="20" font-weight="800">17.1 GB/s</text>
+    <rect x="55" y="194" width="450" height="54" rx="12" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+    <text x="280" y="218" fill="#fde68a" font-size="15" font-weight="700">Theoretical maximum, not a workload guarantee</text>
+    <text x="280" y="237" fill="#cbd5e1" font-size="12">controller, access pattern, and system limits reduce achieved bandwidth</text>
+  </g>
+</svg>

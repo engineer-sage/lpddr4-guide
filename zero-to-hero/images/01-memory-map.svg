@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+  <title id="title">A simple computer memory map</title>
+  <desc id="desc">Storage and working memory connect to the processor. The processor has small, fast registers and cache; DRAM is larger working memory, while storage keeps data without power.</desc>
+  <rect width="560" height="300" rx="20" fill="#0f172a"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="28" y="46" width="145" height="74" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <text x="100" y="77" fill="#bae6fd" font-size="16" font-weight="700">DRAM / LPDDR</text>
+    <text x="100" y="100" fill="#cbd5e1" font-size="12">working memory</text>
+    <rect x="28" y="176" width="145" height="74" rx="12" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+    <text x="100" y="207" fill="#c7d2fe" font-size="16" font-weight="700">Flash storage</text>
+    <text x="100" y="230" fill="#cbd5e1" font-size="12">keeps data without power</text>
+    <rect x="220" y="92" width="145" height="105" rx="14" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="292" y="127" fill="#99f6e4" font-size="16" font-weight="700">Processor</text>
+    <text x="292" y="151" fill="#cbd5e1" font-size="12">registers + cache</text>
+    <text x="292" y="171" fill="#cbd5e1" font-size="12">work on data</text>
+    <path d="M174 83H207" stroke="#7dd3fc" stroke-width="4"/>
+    <path d="m199 76 9 7-9 7" fill="none" stroke="#7dd3fc" stroke-width="4"/>
+    <path d="M174 213h33q25 0 25-16" fill="none" stroke="#a5b4fc" stroke-width="4"/>
+    <path d="m224 203 8-8 5 11" fill="none" stroke="#a5b4fc" stroke-width="4"/>
+    <rect x="412" y="92" width="120" height="105" rx="14" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+    <text x="472" y="130" fill="#fde68a" font-size="15" font-weight="700">Application</text>
+    <text x="472" y="154" fill="#cbd5e1" font-size="12">code + data</text>
+    <text x="472" y="174" fill="#cbd5e1" font-size="12">moves as needed</text>
+    <path d="M365 144h38" stroke="#fbbf24" stroke-width="4"/>
+    <path d="m395 137 9 7-9 7" fill="none" stroke="#fbbf24" stroke-width="4"/>
+  </g>
+</svg>
