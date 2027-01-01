@@ -35,6 +35,14 @@
     .svg-block:hover {
       filter: brightness(1.18);
     }
+    .svg-block:focus {
+      outline: none;
+    }
+    .svg-block:focus rect.block-bg {
+      stroke: #7dd3fc;
+      stroke-width: 3;
+      filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.6));
+    }
     .svg-block-active rect.block-bg {
       stroke: #38bdf8;
       stroke-width: 2.5;
@@ -666,7 +674,7 @@
               <text x="28" y="34" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace">LPDDR4 SINGLE DIE (32-BIT TOTAL = 2 &times; 16-BIT CHANNELS)</text>
 
               <!-- Channel A -->
-              <g class="svg-block" data-block="ch0">
+              <g class="svg-block" data-block="ch0" role="button" tabindex="0" aria-label="Inspect Channel A" aria-pressed="true">
                 <rect class="block-bg" x="28" y="48" width="276" height="122" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1.5" />
                 <text x="44" y="72" fill="#93c5fd" font-size="13" font-weight="700">Channel A (16-bit DQ)</text>
                 <text x="44" y="89" fill="#cbd5e1" font-size="10.5">8 Independent Banks (Flat Array)</text>
@@ -689,7 +697,7 @@
               </g>
 
               <!-- Channel B -->
-              <g class="svg-block" data-block="ch1">
+              <g class="svg-block" data-block="ch1" role="button" tabindex="0" aria-label="Inspect Channel B" aria-pressed="false">
                 <rect class="block-bg" x="336" y="48" width="276" height="122" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.5" />
                 <text x="352" y="72" fill="#c7d2fe" font-size="13" font-weight="700">Channel B (16-bit DQ)</text>
                 <text x="352" y="89" fill="#cbd5e1" font-size="10.5">8 Independent Banks (Up to 8.5 GB/s/ch)</text>
@@ -712,21 +720,21 @@
               </g>
 
               <!-- 16n Prefetch Engine -->
-              <g class="svg-block" data-block="prefetch">
+              <g class="svg-block" data-block="prefetch" role="button" tabindex="0" aria-label="Inspect 16n prefetch architecture" aria-pressed="false">
                 <rect class="block-bg" x="28" y="188" width="276" height="64" rx="10" fill="#134e4a" stroke="#14b8a6" stroke-width="1.5" />
                 <text x="44" y="213" fill="#5eead4" font-size="12.5" font-weight="700">16n Prefetch Pipeline</text>
                 <text x="44" y="232" fill="#ccfbf1" font-size="10.5">32 Bytes / ch &bull; BL16 &amp; BL32 Burst</text>
               </g>
 
               <!-- FSP0 / FSP1 Registers -->
-              <g class="svg-block" data-block="fsp">
+              <g class="svg-block" data-block="fsp" role="button" tabindex="0" aria-label="Inspect Frequency Set Points" aria-pressed="false">
                 <rect class="block-bg" x="336" y="188" width="276" height="64" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.5" />
                 <text x="352" y="213" fill="#fcd34d" font-size="12.5" font-weight="700">FSP0 &amp; FSP1 Shadow Registers</text>
                 <text x="352" y="232" fill="#fef3c7" font-size="10.5">Rapid Frequency Switching (No Retraining)</text>
               </g>
 
               <!-- 6-bit SDR CA Bus -->
-              <g class="svg-block" data-block="ca">
+              <g class="svg-block" data-block="ca" role="button" tabindex="0" aria-label="Inspect Command and Address bus" aria-pressed="false">
                 <rect class="block-bg" x="28" y="270" width="276" height="72" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
                 <text x="44" y="295" fill="#f8fafc" font-size="12.5" font-weight="700">6-pin SDR CA Bus (per ch)</text>
                 <text x="44" y="314" fill="#cbd5e1" font-size="10.5">Active-High CS &bull; 12 CA pins / 2 ch</text>
@@ -734,7 +742,7 @@
               </g>
 
               <!-- LVSTL I/O & DBI -->
-              <g class="svg-block" data-block="lvstl">
+              <g class="svg-block" data-block="lvstl" role="button" tabindex="0" aria-label="Inspect LVSTL I/O and DBI-DC" aria-pressed="false">
                 <rect class="block-bg" x="336" y="270" width="276" height="72" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5" />
                 <text x="352" y="295" fill="#7dd3fc" font-size="12.5" font-weight="700">LVSTL I/O + DBI-DC + ODT</text>
                 <text x="352" y="314" fill="#e0f2fe" font-size="10.5">367/440 mV Swing &bull; 0.6V VDDQ (4X)</text>
@@ -744,7 +752,7 @@
           </div>
 
           <!-- Inspector Panel -->
-          <div class="lg:col-span-5 glass-card rounded-xl p-5 border-sky-500/30 space-y-3" id="archInspector"></div>
+          <div class="lg:col-span-5 glass-card rounded-xl p-5 border-sky-500/30 space-y-3" id="archInspector" aria-live="polite"></div>
         </div>
       </div>
 
@@ -1647,7 +1655,9 @@
       function renderArchInspector() {
         const info = ARCH_BLOCKS[state.selectedBlock] || ARCH_BLOCKS.ch0;
         document.querySelectorAll('.svg-block').forEach(el => {
-          el.classList.toggle('svg-block-active', el.getAttribute('data-block') === state.selectedBlock);
+          const active = el.getAttribute('data-block') === state.selectedBlock;
+          el.classList.toggle('svg-block-active', active);
+          el.setAttribute('aria-pressed', String(active));
         });
         const container = document.getElementById('archInspector');
         container.innerHTML = `
@@ -1669,9 +1679,16 @@
       }
 
       document.querySelectorAll('.svg-block').forEach(el => {
-        el.addEventListener('click', () => {
+        const selectBlock = () => {
           state.selectedBlock = el.getAttribute('data-block');
           renderArchInspector();
+        };
+        el.addEventListener('click', selectBlock);
+        el.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectBlock();
+          }
         });
       });
 
@@ -1932,7 +1949,11 @@
         );
         const list = document.getElementById('faqList');
         if (filtered.length === 0) {
-          list.innerHTML = `<div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400">No FAQ entries match "${state.faqQuery}".</div>`;
+          list.replaceChildren();
+          const message = document.createElement('div');
+          message.className = 'p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400';
+          message.textContent = `No FAQ entries match "${state.faqQuery}".`;
+          list.appendChild(message);
           return;
         }
         list.innerHTML = filtered.map((item, idx) => `
