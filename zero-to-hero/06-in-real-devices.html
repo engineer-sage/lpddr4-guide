@@ -28,9 +28,25 @@
       </header>
 
       <section class="lesson-section">
+        <h2>What you will learn</h2>
+        <p class="section-intro">The last lesson connects the memory concepts to product choices and complete system design.</p>
+        <ul class="lesson-goals">
+          <li>Explain why compact products often use LPDDR.</li>
+          <li>Interpret a published device bandwidth figure.</li>
+          <li>Use a checklist to evaluate a memory configuration.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-section">
         <h2>Why choose LPDDR?</h2>
         <p>LPDDR is common in mobile and compact systems because its low-power design and package options suit products with tight limits on battery use, board area, and heat. The memory is typically soldered to the board; some systems use Package-on-Package, placing memory above the processor package. Short connections can help make compact layouts, but they make memory capacity and type a system-design decision rather than a user-upgrade decision.</p>
         <p>Standard desktop DDR memory is often installed in removable DIMMs. That can make replacement or upgrades easier, but this is a common design pattern, not a rule that decides performance by itself.</p>
+        <p>There is no universally “best” memory type. A thin mobile device, an upgradeable workstation, and an embedded controller have different goals. Designers balance physical size, power, capacity, performance, cost, and what the processor's memory controller supports.</p>
+        <dl class="key-terms">
+          <div class="key-term"><dt>SoC</dt><dd>A system-on-chip: a processor package that integrates major system functions.</dd></div>
+          <div class="key-term"><dt>Channel width</dt><dd>The number of data bits that can transfer together on a memory channel.</dd></div>
+          <div class="key-term"><dt>PoP</dt><dd>Package-on-Package: memory and processor packages stacked vertically in some designs.</dd></div>
+        </dl>
       </section>
 
       <section class="lesson-section">
@@ -42,6 +58,7 @@
           <div class="data-item"><b>25.6 GB/s</b><span>Published peak bandwidth for that product configuration.</span></div>
         </div>
         <p>For any design or purchase, check the device's own data sheet or product specification. Capacity, speed grade, number of channels, and compatibility are not inferred from the LPDDR generation name alone.</p>
+        <p>To connect this to the earlier equation, 25.6 GB/s across a 64-bit interface corresponds to a theoretical rate of 3,200 MT/s if the entire bus is active at that rate: 25,600 MB/s × 8 ÷ 64 = 3,200 MT/s. This arithmetic explains the relationship between width, rate, and bandwidth; it is not a substitute for the product's official specification.</p>
       </section>
 
       <section class="lesson-section">
@@ -57,6 +74,14 @@
           <summary>Quick check: can you select an LPDDR chip using only its maximum MT/s number?</summary>
           <p class="answer">No. You also need compatible controller and electrical support, bus width, capacity, package, board design, and workload context.</p>
         </details>
+        <div class="recap">
+          <h3>Lesson recap</h3>
+          <ul>
+            <li>LPDDR is one system-level choice among several memory technologies.</li>
+            <li>Bandwidth depends on both data rate and aggregate bus width.</li>
+            <li>Compatibility and actual performance depend on the complete platform and workload.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="lesson-section">

@@ -28,6 +28,16 @@
       </header>
 
       <section class="lesson-section">
+        <h2>What you will learn</h2>
+        <p class="section-intro">This lesson zooms in from the whole memory chip to one tiny storage cell.</p>
+        <ul class="lesson-goals">
+          <li>Recognize the parts in a 1T1C cell.</li>
+          <li>Explain what happens when a row is read.</li>
+          <li>Describe why DRAM needs refresh.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-section">
         <h2>What do the transistor and capacitor do?</h2>
         <ul>
           <li>The <strong>capacitor</strong> holds a very small amount of charge. The circuit interprets the charge state as stored information.</li>
@@ -46,6 +56,25 @@
           <summary>Quick check: why can't DRAM simply be left alone after writing?</summary>
           <p class="answer">The capacitor's charge leaks. Refresh operations periodically restore the information before the signal becomes unreliable.</p>
         </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>From one cell to a memory chip</h2>
+        <p>A single cell stores only one bit, but a chip contains a very large array of cells. Cells are connected by shared row and column wires. Selecting a row lets many cells be sensed together, which is much more practical than giving every cell its own separate wire all the way to the processor.</p>
+        <p>The wordline selects access transistors in a row. Bitlines carry the resulting tiny signals toward sense amplifiers. These shared structures help make dense memory possible, while also requiring carefully controlled timing and electrical design.</p>
+        <dl class="key-terms">
+          <div class="key-term"><dt>1T1C</dt><dd>One access transistor and one capacitor per DRAM cell.</dd></div>
+          <div class="key-term"><dt>Wordline</dt><dd>A row-control signal that opens the cells' access transistors.</dd></div>
+          <div class="key-term"><dt>Sense amplifier</dt><dd>Circuitry that detects and strengthens the small signal from a cell.</dd></div>
+        </dl>
+        <div class="recap">
+          <h3>Lesson recap</h3>
+          <ul>
+            <li>The capacitor represents stored information as a charge.</li>
+            <li>The transistor connects a selected cell to the shared bitline.</li>
+            <li>Charge leaks, so DRAM senses and restores data through reads and refresh operations.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="lesson-section">

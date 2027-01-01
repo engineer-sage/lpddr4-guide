@@ -28,20 +28,45 @@
       </header>
 
       <section class="lesson-section">
+        <h2>What you will learn</h2>
+        <p class="section-intro">“Low power” is not one switch. This lesson separates energy used to move data from energy used while memory waits.</p>
+        <ul class="lesson-goals">
+          <li>Explain why lower I/O voltage can help.</li>
+          <li>Name common categories of idle behavior.</li>
+          <li>Compare LPDDR4X carefully without overgeneralizing.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-section">
         <h2>Two different ideas: signaling and resting</h2>
         <p><strong>I/O signaling</strong> moves bits between the memory and processor. Switching the data path uses energy, so lowering its I/O supply can reduce I/O energy when other operating conditions are comparable. This is one part of total system power, not a measure of the whole device.</p>
         <p><strong>Idle states</strong> reduce activity when data is not being transferred. Memory standards and individual parts define features such as clock stop, power-down, self-refresh, and deeper low-power modes. Which modes are available and how much energy they save depends on the exact component and system configuration.</p>
+        <p>For example, a device can stop an interface clock during an idle period, or enter a self-refresh mode in which the memory maintains its contents while the controller is less involved. Deeper power-saving modes may require more work or time when returning to normal operation. The names and entry/exit rules are defined by the memory standard and the part's datasheet.</p>
         <div class="callout"><strong>Important:</strong> lowering VDDQ does not mean the whole memory or phone uses the same percentage less power. Core arrays, refresh, controller, voltage regulators, and workload also contribute.</div>
+        <dl class="key-terms">
+          <div class="key-term"><dt>VDDQ</dt><dd>The supply rail associated with the memory's data I/O.</dd></div>
+          <div class="key-term"><dt>Self-refresh</dt><dd>An idle mode where the memory device internally refreshes stored data.</dd></div>
+          <div class="key-term"><dt>Workload</dt><dd>The actual pattern of reads, writes, and idle time in a system.</dd></div>
+        </dl>
       </section>
 
       <section class="lesson-section">
         <h2>LPDDR4 and LPDDR4X: one key distinction</h2>
         <p>LPDDR4X is an LPDDR4 variant that lowers the I/O supply voltage (VDDQ) in supported devices. A commonly cited Micron LPDDR4/4X device datasheet lists nominal VDDQ values around 1.1 V for LPDDR4 and 0.6 V for LPDDR4X. Those values describe that documented device family; consult the selected part's datasheet rather than assuming every device has identical limits.</p>
         <p>LPDDR4X is not automatically interchangeable with LPDDR4. Memory voltage, the SoC's memory interface, board routing, and the supported training/timing configuration must all match.</p>
+        <p>A lower I/O rail can reduce one part of energy use, but it does not tell us how much battery life a device gains. That also depends on how often memory transfers data, how long it idles, the other power rails, and the rest of the system.</p>
         <details class="check">
           <summary>Quick check: does a 0.6 V I/O supply mean the complete device uses half the power?</summary>
           <p class="answer">No. It applies to the memory I/O rail in the cited part. Total memory and system power include other rails and activity, so use full datasheet and system measurements.</p>
         </details>
+        <div class="recap">
+          <h3>Lesson recap</h3>
+          <ul>
+            <li>Lower I/O voltage can reduce energy associated with data signaling.</li>
+            <li>Idle modes target power when memory is not actively transferring data.</li>
+            <li>Use the exact device datasheet; LPDDR4X does not guarantee a fixed whole-system power reduction.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="lesson-section">
