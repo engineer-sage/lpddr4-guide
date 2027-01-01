@@ -4,11 +4,12 @@ An interactive, beginner-friendly guide to Low-Power Double Data Rate memory. It
 
 ## Use the guide
 
-Open `index.html` in a modern browser. The page is a single HTML file and needs no build step or package installation. An internet connection is needed to load its Tailwind CSS, Chart.js, Lucide icons, and web fonts from their CDNs.
+Open `index.html` in a modern browser. The guide needs no build step or package installation. An internet connection is needed to load its Tailwind CSS, Chart.js, Lucide icons, and web fonts from their CDNs.
 
 ## What you'll find
 
-- Six expandable zero-to-hero learning modules with sources and links to hands-on lessons
+- A dedicated Zero-to-Hero section with six standalone lessons in `zero-to-hero/`
+- Lesson-specific visual diagrams, plain-language explanations, worked data examples, knowledge checks, and cited technical sources
 - Plain-language DRAM vocabulary
 - Interactive DRAM cell, read-cycle, architecture, and data-bus inversion labs
 - LPDDR4, LPDDR4X, DDR4, and LPDDR generation comparisons
@@ -18,3 +19,5 @@ Open `index.html` in a modern browser. The page is a single HTML file and needs 
 ## Sources and scope
 
 Technical references are linked in the guide's **Sources & FAQ** section. LPDDR behavior and limits depend on the exact JEDEC revision and device datasheet; use the relevant component datasheet and system documentation for design decisions.
+
+The Zero-to-Hero module pages include their own source lists and original SVG teaching diagrams. Numeric examples distinguish theoretical peak values from measured performance; consult the cited device documentation for part-specific limits.

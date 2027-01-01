@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how a DRAM cell stores a bit and why DRAM needs refresh.">
+  <title>02. How DRAM Stores a Bit | LPDDR4 Zero-to-Hero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html#zero-to-hero">LPDDR4 Zero-to-Hero</a>
+    <a class="header-link" href="../index.html#zero-to-hero">All lessons</a>
+  </div></header>
+  <main>
+    <p class="breadcrumb"><a href="../index.html#zero-to-hero">Learning path</a> / Lesson 02</p>
+    <article>
+      <header class="lesson-hero">
+        <div>
+          <span class="lesson-number">Lesson 02 · Inside a memory cell</span>
+          <h1>How does DRAM store a bit?</h1>
+          <p class="lead">A DRAM cell is often described as 1T1C: one transistor that acts like a gate, and one capacitor that holds a tiny electrical charge.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/02-dram-cell.svg" alt="Conceptual DRAM cell diagram with a wordline-controlled transistor and charge-storing capacitor.">
+          <figcaption>Original simplified circuit sketch. Real DRAM arrays use dense, specialized structures and sense amplifiers.</figcaption>
+        </figure>
+      </header>
+
+      <section class="lesson-section">
+        <h2>What do the transistor and capacitor do?</h2>
+        <ul>
+          <li>The <strong>capacitor</strong> holds a very small amount of charge. The circuit interprets the charge state as stored information.</li>
+          <li>The <strong>access transistor</strong> is a controllable gate. A row-control signal (the wordline) turns it on so the cell can connect to a bitline.</li>
+          <li>The <strong>bitline</strong> carries a tiny signal to or from the surrounding circuitry.</li>
+        </ul>
+        <p>A capacitor is not a permanent container: its charge leaks over time. DRAM therefore has to refresh data periodically while powered. The exact refresh timing depends on the device, temperature, and operating mode; use the relevant datasheet for specific values.</p>
+        <div class="callout"><strong>Analogy:</strong> imagine a tiny leaky cup and a valve. The transistor opens the valve; the capacitor is the cup. Refresh is the system topping up information before the signal fades too far.</div>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Why reading needs careful circuitry</h2>
+        <p>The cell's signal is extremely small compared with the electrical signals used outside the array. When a row is opened, sense amplifiers compare and amplify the bitline signal into a usable 0 or 1. The sensing process also restores the cell's level. A memory controller schedules refresh operations so stored data remains valid.</p>
+        <p>This is why DRAM combines high density with a cost: it needs refresh and supporting control circuitry. It is not the same as flash storage, which retains data without continuous power but is accessed differently.</p>
+        <details class="check">
+          <summary>Quick check: why can't DRAM simply be left alone after writing?</summary>
+          <p class="answer">The capacitor's charge leaks. Refresh operations periodically restore the information before the signal becomes unreliable.</p>
+        </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer">Micron: DRAM and NAND fundamentals</a><span>Manufacturer fundamentals covering DRAM cells, arrays, access, and refresh.</span></li>
+          <li><a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer">Samsung Semiconductor: DRAM dictionary</a><span>Reference definitions for DRAM and memory-array concepts.</span></li>
+        </ul>
+      </section>
+    </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="01-memory-basics.html">← Previous: Computer memory</a>
+      <a href="03-rows-banks.html">Next: Rows, columns, and banks →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">LPDDR4 Explorer · Cell diagram is conceptual and not to scale.</footer>
+</body>
+</html>

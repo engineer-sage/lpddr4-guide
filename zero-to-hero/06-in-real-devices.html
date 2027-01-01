@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Connect LPDDR channels, packages, bandwidth, and design trade-offs to real systems.">
+  <title>06. LPDDR in Real Devices | LPDDR4 Zero-to-Hero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html#zero-to-hero">LPDDR4 Zero-to-Hero</a>
+    <a class="header-link" href="../index.html#zero-to-hero">All lessons</a>
+  </div></header>
+  <main>
+    <p class="breadcrumb"><a href="../index.html#zero-to-hero">Learning path</a> / Lesson 06</p>
+    <article>
+      <header class="lesson-hero">
+        <div>
+          <span class="lesson-number">Lesson 06 · Put the pieces together</span>
+          <h1>How does memory fit into a real device?</h1>
+          <p class="lead">A memory chip is part of a complete system. Its controller, channel width, data rate, package, board, power budget, and workload all need to work together.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/06-device.svg" alt="Diagram of a system-on-chip memory controller connected over short paths to an LPDDR package.">
+          <figcaption>Original system diagram. Package-on-Package (PoP) is one possible physical arrangement, not a requirement for every LPDDR design.</figcaption>
+        </figure>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Why choose LPDDR?</h2>
+        <p>LPDDR is common in mobile and compact systems because its low-power design and package options suit products with tight limits on battery use, board area, and heat. The memory is typically soldered to the board; some systems use Package-on-Package, placing memory above the processor package. Short connections can help make compact layouts, but they make memory capacity and type a system-design decision rather than a user-upgrade decision.</p>
+        <p>Standard desktop DDR memory is often installed in removable DIMMs. That can make replacement or upgrades easier, but this is a common design pattern, not a rule that decides performance by itself.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Read a real published example</h2>
+        <p>NVIDIA's Jetson Nano product specifications list 4 GB of 64-bit LPDDR4 memory with 25.6 GB/s bandwidth. The number gives context to the earlier bandwidth equation: system bandwidth depends on both transfer rate and the total data-bus width. It is a product-specific specification, not a promise for every LPDDR4 device.</p>
+        <div class="data-grid">
+          <div class="data-item"><b>4 GB</b><span>Published Jetson Nano memory capacity.</span></div>
+          <div class="data-item"><b>64-bit</b><span>Published memory interface width.</span></div>
+          <div class="data-item"><b>25.6 GB/s</b><span>Published peak bandwidth for that product configuration.</span></div>
+        </div>
+        <p>For any design or purchase, check the device's own data sheet or product specification. Capacity, speed grade, number of channels, and compatibility are not inferred from the LPDDR generation name alone.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>A practical checklist</h2>
+        <ul>
+          <li>Does the SoC memory controller support the exact LPDDR generation and device configuration?</li>
+          <li>What total bus width, data rate, and peak bandwidth does the system actually implement?</li>
+          <li>What capacity and package options are available—and can the memory be replaced later?</li>
+          <li>Do the voltage, board routing, thermal conditions, and training requirements match the component documentation?</li>
+          <li>Does a measured workload need that bandwidth, or is another system limit more important?</li>
+        </ul>
+        <details class="check">
+          <summary>Quick check: can you select an LPDDR chip using only its maximum MT/s number?</summary>
+          <p class="answer">No. You also need compatible controller and electrical support, bus width, capacity, package, board design, and workload context.</p>
+        </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://developer.nvidia.com/embedded/jetson-nano" target="_blank" rel="noopener noreferrer">NVIDIA: Jetson Nano technical specifications</a><span>Official product information for the cited LPDDR4 capacity, width, and bandwidth example.</span></li>
+          <li><a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer">Micron: LPDDR4 product resources</a><span>Manufacturer overview of LPDDR4/4X applications, components, and package information.</span></li>
+          <li><a href="https://www.mouser.com/datasheet/2/671/Micron_05092023_z42m_embedded_lpddr4x_lpddr4-3175595.pdf" target="_blank" rel="noopener noreferrer">Micron LPDDR4/LPDDR4X SDRAM datasheet (PDF)</a><span>Detailed component-level electrical and operating specifications.</span></li>
+        </ul>
+      </section>
+    </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="05-low-power.html">← Previous: Low-power design</a>
+      <a href="../index.html#zero-to-hero">Back to learning path →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">LPDDR4 Explorer · Verify every part and platform against its current documentation.</footer>
+</body>
+</html>

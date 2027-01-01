@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand DRAM banks, rows, columns, row buffers, and a basic read.">
+  <title>03. Rows, Columns, and Banks | LPDDR4 Zero-to-Hero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html#zero-to-hero">LPDDR4 Zero-to-Hero</a>
+    <a class="header-link" href="../index.html#zero-to-hero">All lessons</a>
+  </div></header>
+  <main>
+    <p class="breadcrumb"><a href="../index.html#zero-to-hero">Learning path</a> / Lesson 03</p>
+    <article>
+      <header class="lesson-hero">
+        <div>
+          <span class="lesson-number">Lesson 03 · Finding the data</span>
+          <h1>How does a chip find your data?</h1>
+          <p class="lead">DRAM organizes cells into arrays. A bank is an independently managed array; row and column selections help reach the requested data.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/03-array.svg" alt="Diagram of a DRAM bank array with a selected row, column, row buffer, and data bus.">
+          <figcaption>Original conceptual diagram. Real address mapping is more involved than a simple spreadsheet grid.</figcaption>
+        </figure>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Think of a grid—but don't take the analogy literally</h2>
+        <p>A <strong>bank</strong> contains many rows of cells. Activating a row connects its cells to sense amplifiers; the sensed values form a temporary working copy called a <strong>row buffer</strong>. A column selection then identifies which portion of that open row should be transferred.</p>
+        <p>That grid analogy is useful for understanding the sequence, but physical addresses are mapped across channels, banks, rows, and columns by the memory controller. The mapping is not simply a visible spreadsheet address.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>A simplified read, one step at a time</h2>
+        <ol>
+          <li><strong>Activate:</strong> choose a bank and open a row. The row is sensed into its row buffer.</li>
+          <li><strong>Read:</strong> select a column in that open row and request a burst of data.</li>
+          <li><strong>Precharge when needed:</strong> close the row and prepare the bank before opening a different row in that same bank.</li>
+        </ol>
+        <p>Timing rules specify how long each operation takes and which combinations can overlap. LPDDR4 has multiple banks so work in one bank can sometimes proceed while another bank is being prepared, refreshed, or accessed.</p>
+        <div class="data-grid">
+          <div class="data-item"><b>Bank</b><span>A managed memory array.</span></div>
+          <div class="data-item"><b>Row</b><span>A set of cells opened together.</span></div>
+          <div class="data-item"><b>Column</b><span>Selects data within the active row.</span></div>
+          <div class="data-item"><b>Row buffer</b><span>Sense-amplifier state holding an active row.</span></div>
+        </div>
+        <details class="check">
+          <summary>Quick check: can a different row in the same bank be opened immediately?</summary>
+          <p class="answer">Not while the current row remains active. The bank must be precharged according to its timing rules before another row can be activated.</p>
+        </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer">Samsung Semiconductor: DRAM dictionary</a><span>Definitions for banks, rows, columns, and DRAM terms.</span></li>
+          <li><a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer">Micron: DRAM and NAND fundamentals</a><span>Manufacturer introduction to memory arrays and DRAM operations.</span></li>
+          <li><a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer">Micron: LPDDR4 product resources</a><span>LPDDR4 component context; device-specific organizations and timing are in its datasheet.</span></li>
+          <li><a href="https://www.mouser.com/datasheet/2/671/Micron_05092023_z42m_embedded_lpddr4x_lpddr4-3175595.pdf" target="_blank" rel="noopener noreferrer">Micron LPDDR4/LPDDR4X SDRAM datasheet (PDF)</a><span>Example of device-specific banks, commands, and timing specifications.</span></li>
+        </ul>
+      </section>
+    </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="02-dram-cell.html">← Previous: DRAM cells</a>
+      <a href="04-speed-bandwidth.html">Next: Speed and bandwidth →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">LPDDR4 Explorer · Exact command encoding and timing vary by device and operating mode.</footer>
+</body>
+</html>

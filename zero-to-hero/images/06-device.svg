@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+  <title id="title">LPDDR package connected to a system-on-chip</title>
+  <desc id="desc">An SoC memory controller connects to LPDDR channels over short board traces. Capacity, channel width, data rate, package design, power, and workload all affect the system choice.</desc>
+  <rect width="560" height="300" rx="20" fill="#0f172a"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="38" y="73" width="178" height="148" rx="17" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+    <text x="127" y="112" fill="#c7d2fe" font-size="18" font-weight="700">SoC</text>
+    <rect x="69" y="132" width="116" height="52" rx="9" fill="#1e1b4b" stroke="#a5b4fc"/>
+    <text x="127" y="154" fill="#fff" font-size="13" font-weight="700">Memory controller</text>
+    <text x="127" y="173" fill="#cbd5e1" font-size="11">channel A + B</text>
+    <path d="M216 126h114M216 168h114" stroke="#38bdf8" stroke-width="4"/>
+    <path d="m322 119 9 7-9 7M322 161l9 7-9 7" fill="none" stroke="#38bdf8" stroke-width="4"/>
+    <text x="273" y="109" fill="#7dd3fc" font-size="12">short data paths</text>
+    <rect x="344" y="73" width="178" height="148" rx="17" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="433" y="111" fill="#99f6e4" font-size="17" font-weight="700">LPDDR package</text>
+    <rect x="370" y="132" width="126" height="52" rx="9" fill="#064e3b" stroke="#5eead4"/>
+    <text x="433" y="154" fill="#fff" font-size="13" font-weight="700">DRAM die(s)</text>
+    <text x="433" y="173" fill="#cbd5e1" font-size="11">soldered / PoP</text>
+    <rect x="65" y="239" width="430" height="37" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="280" y="263" fill="#fde68a" font-size="13" font-weight="700">Match controller + board + memory; check the device datasheet.</text>
+  </g>
+</svg>

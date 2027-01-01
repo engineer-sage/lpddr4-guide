@@ -53,6 +53,13 @@
       border-color: rgba(56, 189, 248, 0.65);
       color: #f8fafc;
     }
+    .module-card {
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-100">
@@ -76,6 +83,9 @@
         <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
           <button type="button" data-tab="overview" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Overview
+          </button>
+          <button type="button" data-tab="zero-to-hero" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Zero-to-Hero
           </button>
           <button type="button" data-tab="howitworks" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition flex items-center gap-1.5">
             <i data-lucide="workflow" class="w-3.5 h-3.5"></i> How It Works
@@ -106,6 +116,9 @@
       <div id="mobileNav" class="hidden lg:hidden pb-3 pt-1 border-t border-slate-800/70 grid grid-cols-2 sm:grid-cols-3 gap-1.5">
         <button type="button" data-tab="overview" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-300 hover:bg-slate-800 flex items-center gap-1.5">
           <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Overview
+        </button>
+        <button type="button" data-tab="zero-to-hero" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-300 hover:bg-slate-800 flex items-center gap-1.5">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Zero-to-Hero
         </button>
         <button type="button" data-tab="howitworks" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold border border-transparent text-slate-300 hover:bg-slate-800 flex items-center gap-1.5">
           <i data-lucide="workflow" class="w-3.5 h-3.5"></i> How It Works
@@ -205,133 +218,13 @@
         </div>
       </div>
 
-      <!-- Zero-to-Hero Learning Modules -->
-      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-lg sm:text-xl font-bold text-white">Zero-to-Hero Learning Modules</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Start with the foundations, then open each module for a plain-language lesson, its source, and a link to explore further.</p>
-          </div>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 self-start">Start here if DRAM is new</span>
-        </div>
-
-        <ol class="grid lg:grid-cols-2 gap-3.5">
-          <li>
-            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
-              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
-                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold shrink-0">1</span>
-                <span class="flex-1">
-                  <span class="block text-sm font-bold text-white">What is computer memory?</span>
-                  <span class="block text-xs text-slate-400 mt-1">The difference between working memory and storage.</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
-              </summary>
-              <div class="px-4 pb-4 pl-14 space-y-3">
-                <p class="text-xs text-slate-300 leading-relaxed">A processor needs a place to keep the instructions and data it is using right now. LPDDR is <strong class="text-white">working memory</strong>: it is much roomier than the processor's tiny registers, but its contents need power and disappear when power is removed. A phone's flash storage keeps photos and apps without power; LPDDR holds the data those apps are actively using.</p>
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> storage keeps things; DRAM gives the processor a live workspace.</p>
-                <a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron memory fundamentals &rarr;</a>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
-              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
-                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-bold shrink-0">2</span>
-                <span class="flex-1">
-                  <span class="block text-sm font-bold text-white">How does DRAM store a bit?</span>
-                  <span class="block text-xs text-slate-400 mt-1">A tiny cell, a small charge, and why refresh is needed.</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
-              </summary>
-              <div class="px-4 pb-4 pl-14 space-y-3">
-                <p class="text-xs text-slate-300 leading-relaxed">A common DRAM cell uses one transistor as a gate and one capacitor to hold an electrical charge—often shortened to <strong class="text-white">1T1C</strong>. The charge represents a bit, but it slowly leaks. When a row is read, the sense circuitry detects the tiny signal and restores the cell, so the controller also refreshes rows periodically to preserve their data.</p>
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> DRAM is fast and dense, but it must keep refreshing its stored charge.</p>
-                <div class="flex flex-wrap gap-3">
-                  <a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron DRAM fundamentals &rarr;</a>
-                  <a href="#tab-howitworks" data-jump="howitworks" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Try the cell simulator &rarr;</a>
-                </div>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
-              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
-                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold shrink-0">3</span>
-                <span class="flex-1">
-                  <span class="block text-sm font-bold text-white">How does the chip find your data?</span>
-                  <span class="block text-xs text-slate-400 mt-1">Rows, columns, banks, and the basic read sequence.</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
-              </summary>
-              <div class="px-4 pb-4 pl-14 space-y-3">
-                <p class="text-xs text-slate-300 leading-relaxed">Memory is arranged like many grids. A <strong class="text-white">bank</strong> contains rows of cells; opening a row connects its cells to sense amplifiers, which act like temporary workbenches. A column command then picks the needed data from that open row. Before the same bank can open a different row, it must <strong class="text-white">precharge</strong>—resetting the array for another access.</p>
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> open a row, choose a column, transfer data, then close/reset when needed.</p>
-                <div class="flex flex-wrap gap-3">
-                  <a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Samsung DRAM dictionary &rarr;</a>
-                  <a href="#tab-howitworks" data-jump="howitworks" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Walk through a read &rarr;</a>
-                </div>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
-              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
-                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold shrink-0">4</span>
-                <span class="flex-1">
-                  <span class="block text-sm font-bold text-white">What do speed and bandwidth mean?</span>
-                  <span class="block text-xs text-slate-400 mt-1">Transfers per second, bus width, and burst delivery.</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
-              </summary>
-              <div class="px-4 pb-4 pl-14 space-y-3">
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">MT/s</strong> counts data transfers per second on each pin; it is not the same unit as the clock's MHz. DDR transfers on both clock edges. LPDDR4 also uses <strong class="text-white">16n prefetch</strong>: it gathers multiple words inside the chip and streams them as a burst over the pins. Peak bandwidth depends on both transfer rate and bus width: <span class="font-mono-tech text-sky-300">MT/s × bits ÷ 8</span> gives MB/s. Real workloads usually achieve less than this peak.</p>
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> a fast pin rate is only part of the story; a wider bus can move more data at once.</p>
-                <div class="flex flex-wrap gap-3">
-                  <a href="https://www.design-reuse.com/news/202525716-jedec-releases-lpddr4-standard-for-low-power-memory-devices/" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: LPDDR4 standard overview &rarr;</a>
-                  <a href="#tab-compare" data-jump="compare" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Compare and calculate bandwidth &rarr;</a>
-                </div>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
-              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
-                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold shrink-0">5</span>
-                <span class="flex-1">
-                  <span class="block text-sm font-bold text-white">What makes LPDDR “low power”?</span>
-                  <span class="block text-xs text-slate-400 mt-1">Lower I/O energy and ways to rest between bursts.</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
-              </summary>
-              <div class="px-4 pb-4 pl-14 space-y-3">
-                <p class="text-xs text-slate-300 leading-relaxed">Moving data on a chip's pins costs energy. LPDDR4 is designed to reduce that cost and to use power-saving states when the memory is idle. <strong class="text-white">LPDDR4X</strong> lowers the I/O supply voltage compared with LPDDR4, reducing I/O power; it does not mean every part of the memory or the whole device uses half the power. The exact voltage and supported sleep/refresh features depend on the component.</p>
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> lower-power I/O plus idle modes can improve efficiency, with trade-offs defined by the chip's datasheet.</p>
-                <a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron LPDDR4/4X overview &rarr;</a>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="group h-full rounded-xl bg-slate-900/75 border border-slate-800 open:border-sky-500/40 transition">
-              <summary class="cursor-pointer list-none p-4 flex items-start gap-3">
-                <span class="inline-flex w-7 h-7 items-center justify-center rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold shrink-0">6</span>
-                <span class="flex-1">
-                  <span class="block text-sm font-bold text-white">How does this fit into a real device?</span>
-                  <span class="block text-xs text-slate-400 mt-1">Choosing memory means balancing power, space, speed, and upgrades.</span>
-                </span>
-                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition shrink-0 mt-1"></i>
-              </summary>
-              <div class="px-4 pb-4 pl-14 space-y-3">
-                <p class="text-xs text-slate-300 leading-relaxed">Phones and compact systems often use LPDDR because it is built for low-power, short-trace designs and is commonly soldered close to the processor. Desktop DDR memory is commonly installed in removable modules, which can make upgrades easier. Neither label alone tells you how fast a whole system will feel: capacity, bus width, data rate, controller support, and workload all matter. LPDDR4 and LPDDR4X must not be mixed casually—the memory controller, board wiring, voltage, and memory part must be designed to work together.</p>
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-sky-300">In short:</strong> select a memory system as a matched design, not by transfer rate alone.</p>
-                <div class="flex flex-wrap gap-3">
-                  <a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer" class="inline-flex text-[11px] text-sky-400 hover:text-sky-300">Source: Micron product overview &rarr;</a>
-                  <a href="#tab-compare" data-jump="compare" class="inline-flex text-[11px] text-emerald-400 hover:text-emerald-300">Explore the comparison &rarr;</a>
-                </div>
-              </div>
-            </details>
-          </li>
-        </ol>
-      </div>
+      <a href="#" data-jump="zero-to-hero" class="glass-card module-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+        <span>
+          <span class="block text-base font-bold text-white">New to memory? Start the Zero-to-Hero path</span>
+          <span class="block text-sm text-slate-400 mt-1">Six illustrated lessons, from what memory is to how LPDDR4 works in real devices.</span>
+        </span>
+        <span class="shrink-0 px-4 py-2 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 text-sm font-semibold group-hover:bg-sky-500/25">Explore the learning path &rarr;</span>
+      </a>
 
       <!-- Beginner terminology -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
@@ -465,7 +358,58 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: HOW IT WORKS ==================== -->
+    <!-- ==================== TAB 2: ZERO-TO-HERO LEARNING PATH ==================== -->
+    <section id="tab-zero-to-hero" class="tab-panel hidden space-y-6">
+      <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 p-6 sm:p-9">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300"><i data-lucide="graduation-cap" class="h-4 w-4"></i> A guided learning path</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">Zero-to-Hero: Learn LPDDR4 from the ground up</h1>
+          <p class="text-sm sm:text-base leading-relaxed text-slate-300">Follow the lessons in order. Each one has a visual explanation, a worked example or key data where useful, a short knowledge check, and links to the technical sources behind its claims.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <a href="zero-to-hero/01-memory-basics.html" class="glass-card module-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-bold text-sky-300">LESSON 01</span><i data-lucide="hard-drive" class="h-5 w-5 text-sky-400"></i></div>
+          <h2 class="text-lg font-bold text-white">What is computer memory?</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Meet the processor, working memory, and storage—and see where LPDDR fits.</p>
+          <span class="text-xs font-semibold text-sky-300">About 5 minutes &rarr;</span>
+        </a>
+        <a href="zero-to-hero/02-dram-cell.html" class="glass-card module-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-indigo-500/15 px-2.5 py-1 text-xs font-bold text-indigo-300">LESSON 02</span><i data-lucide="microchip" class="h-5 w-5 text-indigo-400"></i></div>
+          <h2 class="text-lg font-bold text-white">How does DRAM store a bit?</h2>
+          <p class="text-sm leading-relaxed text-slate-400">A transistor, a capacitor, a faint electrical signal, and the reason refresh exists.</p>
+          <span class="text-xs font-semibold text-sky-300">About 6 minutes &rarr;</span>
+        </a>
+        <a href="zero-to-hero/03-rows-banks.html" class="glass-card module-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300">LESSON 03</span><i data-lucide="network" class="h-5 w-5 text-emerald-400"></i></div>
+          <h2 class="text-lg font-bold text-white">How does a chip find your data?</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Understand banks, rows, columns, row buffers, and the basic read sequence.</p>
+          <span class="text-xs font-semibold text-sky-300">About 7 minutes &rarr;</span>
+        </a>
+        <a href="zero-to-hero/04-speed-bandwidth.html" class="glass-card module-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-300">LESSON 04</span><i data-lucide="gauge" class="h-5 w-5 text-amber-400"></i></div>
+          <h2 class="text-lg font-bold text-white">What do speed and bandwidth mean?</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Decode MT/s, double-data-rate transfers, 16n prefetch, and bandwidth math.</p>
+          <span class="text-xs font-semibold text-sky-300">About 6 minutes &rarr;</span>
+        </a>
+        <a href="zero-to-hero/05-low-power.html" class="glass-card module-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-rose-500/15 px-2.5 py-1 text-xs font-bold text-rose-300">LESSON 05</span><i data-lucide="battery-charging" class="h-5 w-5 text-rose-400"></i></div>
+          <h2 class="text-lg font-bold text-white">What makes LPDDR low power?</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Explore low-voltage I/O, idle states, LPDDR4X, and the limits of simple power claims.</p>
+          <span class="text-xs font-semibold text-sky-300">About 7 minutes &rarr;</span>
+        </a>
+        <a href="zero-to-hero/06-in-real-devices.html" class="glass-card module-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="rounded-full bg-violet-500/15 px-2.5 py-1 text-xs font-bold text-violet-300">LESSON 06</span><i data-lucide="smartphone" class="h-5 w-5 text-violet-400"></i></div>
+          <h2 class="text-lg font-bold text-white">How does memory fit into a device?</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Connect chips, channels, packages, bandwidth, and design trade-offs to real systems.</p>
+          <span class="text-xs font-semibold text-sky-300">About 8 minutes &rarr;</span>
+        </a>
+      </div>
+      <p class="text-xs leading-relaxed text-slate-500">The module visuals are original teaching diagrams, not die photographs. Numeric examples are labeled as theoretical peak values; check the cited component datasheet and system documentation for design work.</p>
+    </section>
+
+    <!-- ==================== TAB 3: HOW IT WORKS ==================== -->
     <section id="tab-howitworks" class="tab-panel hidden space-y-6">
       <!-- Intro Banner -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-3">
@@ -651,7 +595,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: ARCHITECTURE & LAB ==================== -->
+    <!-- ==================== TAB 4: ARCHITECTURE & LAB ==================== -->
     <section id="tab-architecture" class="tab-panel hidden space-y-6">
       <!-- Interactive Die Diagram -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
@@ -803,7 +747,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: DDR4 vs LPDDR4 & CALCULATOR ==================== -->
+    <!-- ==================== TAB 5: DDR4 vs LPDDR4 & CALCULATOR ==================== -->
     <section id="tab-compare" class="tab-panel hidden space-y-6">
       <!-- Dedicated DDR4 vs LPDDR4 Deep-Dive Card -->
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
@@ -1065,7 +1009,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: WHERE IT'S USED ==================== -->
+    <!-- ==================== TAB 6: WHERE IT'S USED ==================== -->
     <section id="tab-applications" class="tab-panel hidden space-y-5">
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1091,7 +1035,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: SOURCES & FAQ ==================== -->
+    <!-- ==================== TAB 7: SOURCES & FAQ ==================== -->
     <section id="tab-sources" class="tab-panel hidden space-y-6">
       <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
@@ -1985,7 +1929,7 @@
       }
 
       // ---------- Initial Render ----------
-      switchTab('overview');
+      switchTab(window.location.hash === '#zero-to-hero' ? 'zero-to-hero' : 'overview');
       renderReadStep();
       renderCellLab();
       renderScenario();

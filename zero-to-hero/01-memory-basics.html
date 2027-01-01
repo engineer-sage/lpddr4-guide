@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the difference between a processor, working memory, and long-term storage.">
+  <title>01. What Is Computer Memory? | LPDDR4 Zero-to-Hero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html#zero-to-hero">LPDDR4 Zero-to-Hero</a>
+    <a class="header-link" href="../index.html#zero-to-hero">All lessons</a>
+  </div></header>
+  <main>
+    <p class="breadcrumb"><a href="../index.html#zero-to-hero">Learning path</a> / Lesson 01</p>
+    <article>
+      <header class="lesson-hero">
+        <div>
+          <span class="lesson-number">Lesson 01 · Start here</span>
+          <h1>What is computer memory?</h1>
+          <p class="lead">A computer needs both a place to keep information for later and a place to work on information right now. LPDDR is part of that live workspace.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/01-memory-map.svg" alt="Diagram showing storage and working memory supplying data to a processor.">
+          <figcaption>Original diagram: persistent storage keeps data without power; DRAM is temporary working memory.</figcaption>
+        </figure>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Start with a familiar example</h2>
+        <p>When you open a photo on a phone, the photo is usually kept in <strong>flash storage</strong>. Storage is like a filing cabinet: it can keep files when the device is switched off. To edit or display the photo, the system loads the needed data into <strong>working memory</strong> (DRAM). The processor reads and changes that live copy while the app is running.</p>
+        <p>LPDDR means <strong>Low-Power Double Data Rate memory</strong>. It is a family of DRAM designed for systems where energy, space, and heat matter, such as phones, tablets, and compact computers.</p>
+        <div class="callout"><strong>Remember:</strong> storage keeps your files; DRAM gives the processor a fast, temporary place to work on them. DRAM contents are volatile: they need power to be retained.</div>
+      </section>
+
+      <section class="lesson-section">
+        <h2>A simplified trip for data</h2>
+        <ol>
+          <li>An app or file is saved in non-volatile storage, such as flash memory.</li>
+          <li>The operating system loads the parts needed now into DRAM.</li>
+          <li>The processor works on the data it needs, fetching more from DRAM as the running task progresses.</li>
+          <li>Changes that should persist are written back to storage.</li>
+        </ol>
+        <p>This is a simplified model: real systems use a memory controller and several data paths. The key distinction is persistence: storage usually retains data without power; DRAM does not.</p>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Useful vocabulary</h2>
+        <div class="data-grid">
+          <div class="data-item"><b>Processor</b><span>Executes instructions and operates on data.</span></div>
+          <div class="data-item"><b>DRAM</b><span>Volatile working memory built from many tiny cells.</span></div>
+          <div class="data-item"><b>Flash</b><span>Non-volatile storage used for files and applications.</span></div>
+          <div class="data-item"><b>LPDDR</b><span>A low-power DRAM family used in compact systems.</span></div>
+        </div>
+        <details class="check">
+          <summary>Quick check: where does an open app's live data usually sit?</summary>
+          <p class="answer">Mostly in DRAM, with the processor caching the data it is using most immediately. The saved app and files remain in persistent storage.</p>
+        </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.micron.com/products/technical-marketing-resources/dram-and-nand-fundamentals" target="_blank" rel="noopener noreferrer">Micron: DRAM and NAND fundamentals</a><span>Manufacturer introduction to DRAM, NAND, and their roles in a memory system.</span></li>
+          <li><a href="https://semiconductor.samsung.com/support/tools-resources/dictionary/dram/" target="_blank" rel="noopener noreferrer">Samsung Semiconductor: DRAM dictionary</a><span>Definitions for DRAM and related memory terms.</span></li>
+        </ul>
+      </section>
+    </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="../index.html#zero-to-hero">← Learning path</a>
+      <a href="02-dram-cell.html">Next: How DRAM stores a bit →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">LPDDR4 Explorer · Educational material, not a component design specification.</footer>
+</body>
+</html>

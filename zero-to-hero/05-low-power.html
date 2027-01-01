@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand LPDDR low-power design, I/O voltage, idle modes, and LPDDR4X.">
+  <title>05. What Makes LPDDR Low Power? | LPDDR4 Zero-to-Hero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="../index.html#zero-to-hero">LPDDR4 Zero-to-Hero</a>
+    <a class="header-link" href="../index.html#zero-to-hero">All lessons</a>
+  </div></header>
+  <main>
+    <p class="breadcrumb"><a href="../index.html#zero-to-hero">Learning path</a> / Lesson 05</p>
+    <article>
+      <header class="lesson-hero">
+        <div>
+          <span class="lesson-number">Lesson 05 · Energy and idle time</span>
+          <h1>What makes LPDDR low power?</h1>
+          <p class="lead">LPDDR targets energy-aware systems through lower-power signaling and states that reduce activity when memory is not busy. LPDDR4X lowers the I/O supply further in supported parts.</p>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/05-power.svg" alt="Diagram showing lower I/O voltage and idle power states as two levers for reducing memory energy.">
+          <figcaption>Original conceptual diagram. Exact voltage and power behavior are specified per component.</figcaption>
+        </figure>
+      </header>
+
+      <section class="lesson-section">
+        <h2>Two different ideas: signaling and resting</h2>
+        <p><strong>I/O signaling</strong> moves bits between the memory and processor. Switching the data path uses energy, so lowering its I/O supply can reduce I/O energy when other operating conditions are comparable. This is one part of total system power, not a measure of the whole device.</p>
+        <p><strong>Idle states</strong> reduce activity when data is not being transferred. Memory standards and individual parts define features such as clock stop, power-down, self-refresh, and deeper low-power modes. Which modes are available and how much energy they save depends on the exact component and system configuration.</p>
+        <div class="callout"><strong>Important:</strong> lowering VDDQ does not mean the whole memory or phone uses the same percentage less power. Core arrays, refresh, controller, voltage regulators, and workload also contribute.</div>
+      </section>
+
+      <section class="lesson-section">
+        <h2>LPDDR4 and LPDDR4X: one key distinction</h2>
+        <p>LPDDR4X is an LPDDR4 variant that lowers the I/O supply voltage (VDDQ) in supported devices. A commonly cited Micron LPDDR4/4X device datasheet lists nominal VDDQ values around 1.1 V for LPDDR4 and 0.6 V for LPDDR4X. Those values describe that documented device family; consult the selected part's datasheet rather than assuming every device has identical limits.</p>
+        <p>LPDDR4X is not automatically interchangeable with LPDDR4. Memory voltage, the SoC's memory interface, board routing, and the supported training/timing configuration must all match.</p>
+        <details class="check">
+          <summary>Quick check: does a 0.6 V I/O supply mean the complete device uses half the power?</summary>
+          <p class="answer">No. It applies to the memory I/O rail in the cited part. Total memory and system power include other rails and activity, so use full datasheet and system measurements.</p>
+        </details>
+      </section>
+
+      <section class="lesson-section">
+        <h2>Sources</h2>
+        <ul class="sources">
+          <li><a href="https://www.mouser.com/datasheet/2/671/Micron_05092023_z42m_embedded_lpddr4x_lpddr4-3175595.pdf" target="_blank" rel="noopener noreferrer">Micron LPDDR4/LPDDR4X SDRAM datasheet (PDF)</a><span>Device-specific supply, operating, and low-power specifications.</span></li>
+          <li><a href="https://www.micron.com/products/memory/lpddr-components/lpddr4" target="_blank" rel="noopener noreferrer">Micron: LPDDR4 product resources</a><span>Manufacturer overview of LPDDR4 and LPDDR4X components and applications.</span></li>
+          <li><a href="https://www.design-reuse.com/news/202525716-jedec-releases-lpddr4-standard-for-low-power-memory-devices/" target="_blank" rel="noopener noreferrer">Design-Reuse: JEDEC LPDDR4 standard release overview</a><span>LPDDR4 signaling and standard-level features overview.</span></li>
+        </ul>
+      </section>
+    </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="04-speed-bandwidth.html">← Previous: Speed and bandwidth</a>
+      <a href="06-in-real-devices.html">Next: Real devices →</a>
+    </nav>
+  </main>
+  <footer class="site-footer">LPDDR4 Explorer · Confirm electrical compatibility from the specific SoC and memory datasheets.</footer>
+</body>
+</html>

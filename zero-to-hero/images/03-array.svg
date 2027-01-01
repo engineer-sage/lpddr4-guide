@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+  <title id="title">Rows and columns inside a DRAM bank</title>
+  <desc id="desc">A bank contains a grid of cells. Activating a row moves that row into a row buffer; a column selection chooses a portion to transfer on the data bus.</desc>
+  <rect width="560" height="300" rx="20" fill="#0f172a"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="28" y="35" width="278" height="228" rx="12" fill="#111827" stroke="#475569" stroke-width="2"/>
+    <text x="45" y="61" fill="#f8fafc" font-size="16" font-weight="700">One bank = a cell array</text>
+    <g stroke="#334155" stroke-width="1">
+      <path d="M72 83h208M72 113h208M72 143h208M72 173h208M72 203h208M72 233h208"/>
+      <path d="M92 76v164M132 76v164M172 76v164M212 76v164M252 76v164"/>
+    </g>
+    <rect x="67" y="137" width="218" height="12" fill="#0ea5e9" opacity=".7"/>
+    <rect x="172" y="78" width="40" height="162" fill="#f59e0b" opacity=".19"/>
+    <text x="18" y="150" fill="#7dd3fc" font-size="12" text-anchor="end">row</text>
+    <text x="192" y="257" fill="#fcd34d" font-size="12" text-anchor="middle">column</text>
+    <path d="M306 143h39" stroke="#7dd3fc" stroke-width="4"/>
+    <path d="m337 136 9 7-9 7" fill="none" stroke="#7dd3fc" stroke-width="4"/>
+    <rect x="354" y="90" width="172" height="72" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="2"/>
+    <text x="440" y="119" fill="#bae6fd" font-size="15" text-anchor="middle" font-weight="700">ROW BUFFER</text>
+    <text x="440" y="141" fill="#cbd5e1" font-size="12" text-anchor="middle">active row's temporary copy</text>
+    <path d="M440 164v30" stroke="#2dd4bf" stroke-width="4"/>
+    <path d="m433 187 7 9 7-9" fill="none" stroke="#2dd4bf" stroke-width="4"/>
+    <rect x="354" y="205" width="172" height="52" rx="12" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="440" y="237" fill="#99f6e4" font-size="15" text-anchor="middle" font-weight="700">DATA BUS → SoC</text>
+  </g>
+</svg>
